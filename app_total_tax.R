@@ -390,7 +390,7 @@ server <- function(input, output) {
   # Tab 2: Tax Breakdown — stacked bars
   output$breakdownPlot <- renderPlot({
     stack_data <- tax_data |>
-      select(group, fed_income, payroll, state_income, sales_excise, property, corporate) |>
+      dplyr::select(group, fed_income, payroll, state_income, sales_excise, property, corporate) |>
       pivot_longer(-group, names_to = "tax_type", values_to = "rate")
 
     stack_data$tax_type <- factor(stack_data$tax_type,
@@ -427,9 +427,9 @@ server <- function(input, output) {
   # Tab 3: After All Taxes
   output$afterTaxPlot <- renderPlot({
     keep_long <- tax_data |>
-      select(group, avg_income, avg_after_tax) |>
+      dplyr::select(group, avg_income, avg_after_tax) |>
       pivot_longer(-group, names_to = "measure", values_to = "amount") |>
-      mutate(measure = factor(
+      dplyr::mutate(measure = factor(
         ifelse(measure == "avg_income", "Avg. Income (Pre-Tax)", "Avg. Income (After All Taxes)"),
         levels = c("Avg. Income (Pre-Tax)", "Avg. Income (After All Taxes)")
       ))
