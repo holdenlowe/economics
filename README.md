@@ -1,30 +1,37 @@
-# Economics
+# U.S. Tax Burden Explorer
 
-Personal economics research — data analysis, visualization, and original work built from primary sources. This is a side project for intellectual exploration: pulling real data, building models, and forming independent conclusions.
+Two R Shiny dashboards for exploring how U.S. income and taxes are distributed across income groups. Compare federal income tax with a broader estimate that includes payroll, state and local income, sales and excise, property, and corporate taxes.
 
-## Projects
+![Grouped bar chart comparing estimated combined tax rates and federal income tax rates across seven income groups](tax-rate-preview.png)
 
-### `/tax` — Tax Burden Analysis (R / Shiny)
+*Preview from the combined tax dashboard. The combined rates are model estimates.*
 
-Two interactive Shiny apps visualizing how the U.S. tax system distributes burden across the income spectrum.
+## Explore the dashboards
 
-| File | Description |
-|------|-------------|
-| `Income.R` | Federal income tax only — share of income vs. share of taxes paid, effective rates, and after-tax income by percentile group |
-| `app_total_tax.R` | All taxes, all levels of government — adds payroll, state/local income, sales/excise, property, and corporate tax to show the full picture |
+| Dashboard | What you can explore |
+| --- | --- |
+| [Federal income tax](app.R) | Compare shares of income and federal income tax, effective rates, and average after-tax income across groups. |
+| [Combined tax burden](app_total_tax.R) | Compare estimated total rates with federal income tax alone, see the breakdown by tax type, and inspect the assumptions behind the estimates. |
 
-**Data sources:** IRS Statistics of Income (TY 2022), Congressional Budget Office (2019 distributional analysis), ITEP *Who Pays?* 7th Edition (2024), Tax Foundation (2025 update)
+## Run locally
 
-**Key finding:** The federal income tax alone looks highly progressive. Once you include all taxes — especially payroll, sales/excise, and property — the system is dramatically flatter. The bottom 50% pays ~21–22% of income in total taxes; the top 0.1% pays ~35%.
-
-#### Running the apps
+Clone or download the repository. From its root directory in R, install the dependencies once.
 
 ```r
-install.packages(c("shiny", "ggplot2", "tidyr", "scales"))
-shiny::runApp("Income.R")
+install.packages(c("shiny", "ggplot2", "dplyr", "tidyr", "scales"))
+```
+
+Run either line to open its dashboard. Stop the running app before starting the other one.
+
+```r
+shiny::runApp("app.R")
 shiny::runApp("app_total_tax.R")
 ```
 
----
+The scripts contain the data used by the dashboards, so no separate data download is required.
 
-*More projects to come as the mood strikes.*
+## Data and methodology
+
+The federal dashboard uses rounded tax-year 2022 figures from [IRS Statistics of Income](https://www.irs.gov/statistics/soi-tax-stats-individual-income-tax-returns-complete-report-publication-1304) and the [Tax Foundation’s 2022 federal income tax summary](https://taxfoundation.org/data/all/federal/latest-federal-income-tax-data-2025/). The combined dashboard also draws on the [Congressional Budget Office’s 2019 household income report](https://www.cbo.gov/publication/58781) and [ITEP’s *Who Pays?*, seventh edition](https://itep.org/whopays-7th-edition/).
+
+The combined model uses sources from different years and interpolates where their income groups differ. See the dashboard’s **Assumptions & Sources** tab for the tax categories, interpolation rules, and incidence assumptions.
