@@ -161,9 +161,9 @@ server <- function(input, output) {
   # Tab 1: Share of income vs share of taxes
   output$sharePlot <- renderPlot({
     share_long <- tax_data |>
-      select(group, income_share, tax_share) |>
+      dplyr::select(group, income_share, tax_share) |>
       pivot_longer(-group, names_to = "measure", values_to = "pct") |>
-      mutate(measure = factor(
+      dplyr::mutate(measure = factor(
         ifelse(measure == "income_share", "Share of Income (AGI)", "Share of Federal Income Taxes"),
         levels = c("Share of Income (AGI)", "Share of Federal Income Taxes")
       ))
@@ -203,9 +203,9 @@ server <- function(input, output) {
   # Tab 3: What they keep
   output$keepPlot <- renderPlot({
     keep_long <- tax_data |>
-      select(group, avg_income, avg_after_tax) |>
+      dplyr::select(group, avg_income, avg_after_tax) |>
       pivot_longer(-group, names_to = "measure", values_to = "amount") |>
-      mutate(measure = factor(
+      dplyr::mutate(measure = factor(
         ifelse(measure == "avg_income", "Avg. Income (Pre-Tax)", "Avg. Income (After Tax)"),
         levels = c("Avg. Income (Pre-Tax)", "Avg. Income (After Tax)")
       ))
@@ -240,7 +240,7 @@ server <- function(input, output) {
   output$multiplePlot <- renderPlot({
     bottom_50_after <- tax_data$avg_after_tax[tax_data$group == "Bottom 50%"]
     mult_data <- tax_data |>
-      mutate(multiple = avg_after_tax / bottom_50_after)
+      dplyr::mutate(multiple = avg_after_tax / bottom_50_after)
 
     ggplot(mult_data, aes(x = group, y = multiple)) +
       geom_col(fill = kept_color, width = 0.6) +
